@@ -1,0 +1,61 @@
+{
+  "config": {
+    "flow_title": "HassBox 微信通知",
+    "step": {
+      "bind": {
+        "title": "微信扫码绑定",
+        "description": "\n{qr_image}\n\n请使用 微信 扫码绑定，未关注请先关注，绑定成功后再点击提交。"
+      },
+      "setting": {
+        "title": "HassBox 微信通知配置",
+        "description": "将 Home Assistant 通知自动转发到你的微信。\n支持**短信**、**电话语音**等通知方式！紧急情况推荐使用！\n微信转发限制：5 分钟内最多转发 5 次消息\n\n **服务 ID：{service_id}**",
+        "data": {
+          "auto_forward": "自动转发到微信"
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "该集成已经配置过了，且只能配置一次。若要重新配置，请先删除并重启 Home Assistant 后重新配置。",
+      "qrcode_error": "{errmsg}"
+    }
+  },
+  "options": {
+    "step": {
+      "bind": {
+        "title": "微信扫码绑定",
+        "description": "\n{qr_image}\n\n请使用 微信 扫码绑定，未关注请先关注，绑定成功后再点击提交。"
+      },
+      "setting": {
+        "title": "HassBox 微信通知配置",
+        "description": "将 Home Assistant 通知自动转发到你的微信。\n支持**短信**、**电话语音**等通知方式！紧急情况推荐使用！\n微信转发限制：5 分钟内最多转发 5 次消息\n\n **服务 ID：{service_id}**",
+        "data": {
+          "auto_forward": "自动转发到微信"
+        }
+      }
+    }
+  },
+  "services": {
+    "hassbox_notify": {
+      "name": "HassBox 微信通知",
+      "description": "可将通知直接发送到你的微信。同时支持短信、电话语音等方式！紧急情况推荐使用！",
+      "fields": {
+        "message": {
+          "name": "通知内容",
+          "description": "由于微信模板消息字数限制，长度统一不得多于20个字符。"
+        },
+        "wechat": {
+          "name": "自动转发到微信",
+          "description": "微信通知将通过 HassBox 微信服务号接收。务必保持关注。为避免错过重要的微信通知，建议关闭消息免打扰功能。\n微信转发限制：5 分钟内最多转发 5 次消息"
+        },
+        "sms": {
+          "name": "发送短信提醒",
+          "description": "开启后，请输入正确的手机号，支持多个手机号。首次使用务必测试下，以免无法触达。"
+        },
+        "voice": {
+          "name": "电话语音提醒",
+          "description": "开启后，请输入正确的手机号，支持多个手机号。首次使用务必测试下，以免无法触达。"
+        }
+      }
+    }
+  }
+}
