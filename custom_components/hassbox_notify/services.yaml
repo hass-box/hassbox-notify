@@ -1,0 +1,34 @@
+hassbox_notify:
+  fields:
+    message:
+      required: false
+      selector:
+        text:
+          multiline: true
+    title:
+      required: false
+      selector:
+        text:
+    notification:
+      required: false
+      example: "默认通知"
+      selector:
+        text:
+    channels:
+      required: false
+      example: "Home Assistant 通知, 企业微信群机器人"
+      selector:
+        text:
+          multiple: true
+    wecom:
+      required: false
+      selector:
+        boolean:
+
+send_notification:
+  fields:
+    notification:
+      required: true
+      example: "发顺丰"
+      selector:
+        text:

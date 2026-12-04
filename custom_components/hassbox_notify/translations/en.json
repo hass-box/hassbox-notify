@@ -1,0 +1,63 @@
+{
+  "config": {
+    "flow_title": "HassBox Notify",
+    "abort": {
+      "single_instance_allowed": "This integration is already configured. Remove the existing entry before adding it again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HassBox Notify",
+        "data": {
+          "auto_forward": "Automatically forward Home Assistant notifications"
+        },
+        "data_description": {
+          "auto_forward": "When enabled, new Home Assistant notifications are forwarded through enabled channels (excluding the HA persistent notification channel). Manage binding, channels and recipients in the HassBox Notify panel."
+        }
+      }
+    }
+  },
+  "services": {
+    "hassbox_notify": {
+      "name": "HassBox Notify",
+      "description": "Send a notification through selected channels: HA persistent notification, WeCom application, or custom webhooks.",
+      "fields": {
+        "message": {
+          "name": "Message",
+          "description": "Notification body."
+        },
+        "title": {
+          "name": "Title",
+          "description": "Optional notification title."
+        },
+        "channels": {
+          "name": "Channels",
+          "description": "Channel IDs, names, or types (persistent, wecom, wecom_bot, webhook). When omitted, all enabled channels are used."
+        },
+        "wecom": {
+          "name": "Send to WeCom",
+          "description": "Compatibility field. When false and channels is omitted, the WeCom channel is skipped."
+        },
+        "wechat": {
+          "name": "Forward to WeChat (deprecated)",
+          "description": "Deprecated compatibility field. It now behaves the same as wecom."
+        },
+        "notification": {
+          "name": "Notification",
+          "description": "Notification name or ID to send."
+        }
+      }
+    },
+    "send_notification": {
+      "name": "Send notification",
+      "description": "Send a configured HassBox notification.",
+      "fields": {
+        "notification": {
+          "name": "Notification",
+          "description": "Notification name or ID to send."
+        }
+      }
+    }
+  }
+}
