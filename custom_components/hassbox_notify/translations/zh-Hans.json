@@ -1,0 +1,63 @@
+{
+  "config": {
+    "flow_title": "HassBox 通知",
+    "abort": {
+      "single_instance_allowed": "该集成已经配置过了，且只能配置一次。若要重新配置，请先删除配置条目后重新添加。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "HassBox 通知配置",
+        "data": {
+          "auto_forward": "自动转发 Home Assistant 通知"
+        },
+        "data_description": {
+          "auto_forward": "开启后，Home Assistant 通知栏里的新通知会自动通过已启用通道转发（Home Assistant 通知除外）。绑定、通道、接收人请到「HassBox 通知」面板管理。"
+        }
+      }
+    }
+  },
+  "services": {
+    "hassbox_notify": {
+      "name": "HassBox 通知",
+      "description": "将通知发送到指定通道，支持 Home Assistant 通知、HassBox 通知和自定义 Webhook。",
+      "fields": {
+        "message": {
+          "name": "通知内容",
+          "description": "要发送的通知正文。"
+        },
+        "title": {
+          "name": "通知标题",
+          "description": "通知标题，留空时使用默认标题。"
+        },
+        "channels": {
+          "name": "发送通道",
+          "description": "通道 ID、名称或类型（persistent、wecom、wecom_bot、webhook）。留空时发送到所有已启用的通道。"
+        },
+        "wecom": {
+          "name": "发送到企业微信",
+          "description": "兼容字段。为 false 且未指定 channels 时，不发送到企业微信通道。"
+        },
+        "wechat": {
+          "name": "转发到微信（已废弃）",
+          "description": "旧字段，仅用于兼容旧自动化；现在等同于 wecom。"
+        },
+        "notification": {
+          "name": "通知",
+          "description": "要发送的通知名称或 ID。"
+        }
+      }
+    },
+    "send_notification": {
+      "name": "发送通知",
+      "description": "发送一条已配置的 HassBox 通知。",
+      "fields": {
+        "notification": {
+          "name": "通知",
+          "description": "要发送的通知名称或 ID。"
+        }
+      }
+    }
+  }
+}

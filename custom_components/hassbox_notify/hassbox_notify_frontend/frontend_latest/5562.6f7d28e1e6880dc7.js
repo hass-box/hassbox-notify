@@ -1,0 +1,2 @@
+export const __rspack_esm_ids=[5562];export const __webpack_modules__={45713(e,t,a){a.r(t);var s=a(23094),r=a(6802),n=a(59397);class i extends r.mN{static async generate(e){return{views:[{strategy:e}]}}static getCreateSuggestions(e){return{title:e.localize("panel.map"),icon:"mdi:map"}}}i.registryDependencies=[],i.noEditor=!0,i=(0,s._)([(0,n.EM)("map-dashboard-strategy")],i),a.d(t,{MapDashboardStrategy:()=>i})}};
+//# sourceMappingURL=5562.6f7d28e1e6880dc7.js.map

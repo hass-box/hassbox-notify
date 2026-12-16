@@ -1,0 +1,2 @@
+export const __rspack_esm_ids=[1080];export const __webpack_modules__={84907(t,o,e){var r=e(30410);let s;e.d(o,{},{buildMapStyle:async(t,o,a)=>{const[{osm:c},n]=await Promise.all([e.e(4172).then(e.bind(e,39970)),(s??=fetch("/static/map/urls.json?v=20261028.0").then(t=>t.json()).catch(t=>{throw s=void 0,t}),s)]),l=o=>c({...o,theme:t,urls:n}),i=[o,...a?[a]:[],{}];let d;for(const t of i)try{d=l(t);break}catch{d=void 0}if(!d)throw new Error(`Could not build map style "${t}"`);return(0,r.U)(t,d)}})}};
+//# sourceMappingURL=1080.0958c39a5b2d09a6.js.map
